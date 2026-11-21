@@ -42,7 +42,7 @@ dependencies:
     git:
       url: https://github.com/ya-spark/game-factory.git
       path: games/wingy
-      ref: 6ceec35c8cde62b57aea9ebf693024be5af2e1be
+      ref: 4c431c1897255ba18144a7b7e94d35d34bc80a02
   flame: ^1.38.2  # only the integration test uses it directly
   yaml: ^3.1.4
   flutter_timezone: ^5.1.1
@@ -73,7 +73,7 @@ dependency_overrides:
     git:
       url: https://github.com/ya-spark/game-factory.git
       path: game_core
-      ref: 6ceec35c8cde62b57aea9ebf693024be5af2e1be
+      ref: 4c431c1897255ba18144a7b7e94d35d34bc80a02
 
 flutter:
   uses-material-design: true
