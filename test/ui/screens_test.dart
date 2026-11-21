@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:wingy/app.dart';
-import 'package:wingy/core/retention/daily_reward.dart';
+import 'package:game_wingy/wingy.dart';
 import 'package:wingy/core/services.dart';
-import 'package:wingy/ui/home_hero.dart';
-import 'package:wingy/ui/test_ids.dart';
-import 'package:wingy/ui/widgets.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/fake_services.dart';

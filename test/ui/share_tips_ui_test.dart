@@ -4,17 +4,12 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:wingy/core/wingy_host.dart';
 import 'package:wingy/app.dart';
 import 'package:wingy/core/services.dart';
-import 'package:wingy/core/save/save_data.dart';
+import 'package:game_wingy/wingy.dart';
 import 'package:wingy/core/save/save_service.dart';
 import 'package:wingy/core/share/share_service.dart';
-import 'package:wingy/game/flame/wingy_game.dart';
-import 'package:wingy/game/rules/wingy_run.dart';
-import 'package:wingy/game/rules/world.dart';
-import 'package:wingy/ui/game_screen.dart';
-import 'package:wingy/ui/share_card.dart';
-import 'package:wingy/ui/test_ids.dart';
 
 import '../helpers/fake_services.dart';
 
@@ -42,7 +37,10 @@ Future<WingyGame> pumpGame(WidgetTester tester, Services s) async {
   await tester.pumpWidget(
     ServicesScope(
       services: s,
-      child: MaterialApp(home: GameScreen(game: game)),
+      child: WingyServicesScope(
+        services: WingyServicesAdapter(s),
+        child: MaterialApp(home: GameScreen(game: game)),
+      ),
     ),
   );
   for (var i = 0; i < 40 && !game.isLoaded; i++) {

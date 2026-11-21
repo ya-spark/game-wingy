@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../core/profile/profile_store.dart';
 import '../core/services.dart';
-import 'test_ids.dart';
+
+import 'package:game_wingy/wingy.dart';
 
 /// Opens the "Tip of the day" dialog: the tip, a "Don't show tips again" checkbox and Close.
 /// Close alone hides it for now; with the box ticked it turns tips off everywhere (the same

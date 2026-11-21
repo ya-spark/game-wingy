@@ -3,7 +3,7 @@ import 'package:wingy/app.dart';
 import 'package:wingy/core/config/app_config.dart';
 import 'package:wingy/core/links/external_link_service.dart';
 import 'package:wingy/core/services.dart';
-import 'package:wingy/ui/test_ids.dart';
+import 'package:game_wingy/wingy.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/fake_services.dart';

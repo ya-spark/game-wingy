@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:wingy/core/audio/voice_arbiter.dart';
+import 'package:game_wingy/wingy.dart';
 
 class FakeVoice implements VoiceOutput {
   final List<String> played = [];

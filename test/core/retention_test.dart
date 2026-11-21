@@ -1,8 +1,5 @@
-import 'package:wingy/core/clock.dart';
-import 'package:wingy/core/retention/achievements.dart';
-import 'package:wingy/core/retention/daily_challenges.dart';
-import 'package:wingy/core/retention/daily_reward.dart';
-import 'package:wingy/core/retention/streaks.dart';
+import 'package:game_wingy/wingy.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

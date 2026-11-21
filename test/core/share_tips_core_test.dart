@@ -4,8 +4,7 @@ import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wingy/core/config/app_config.dart';
 import 'package:wingy/core/share/share_service.dart';
-import 'package:wingy/core/tips/tip_service.dart';
-import 'package:wingy/game/tips.dart';
+import 'package:game_wingy/wingy.dart';
 
 /// The real config with its `share:` section (the last one in the file) replaced.
 AppConfig configWith(String shareYaml) {

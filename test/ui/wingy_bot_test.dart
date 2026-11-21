@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wingy/core/ads/ad_service.dart';
-import 'package:wingy/game/rules/wingy_run.dart';
-import 'package:wingy/game/rules/world.dart';
-import 'package:wingy/ui/test_ids.dart';
+import 'package:game_wingy/wingy.dart';
 
 import '../helpers/fake_services.dart';
 import 'game_screen_test.dart' show frames, pumpGame, semValue, killHero;

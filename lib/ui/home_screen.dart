@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 
 import '../core/services.dart';
-import '../game/flame/wingy_painter.dart';
-import '../game/rules/world.dart';
-import 'home_hero.dart';
+
+import 'package:game_wingy/wingy.dart';
+
 import 'more_games_screen.dart';
 import 'routes.dart';
-import 'test_ids.dart';
+
 import 'tip_dialog.dart';
-import 'widgets.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});

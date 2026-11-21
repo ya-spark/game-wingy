@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'clock.dart';
+import 'package:game_wingy/wingy.dart';
 
 /// One "ask a grown-up" question: a multiplication with factors 6 to 9.
 class GateQuestion {

@@ -4,6 +4,7 @@ import 'package:wingy/core/profile/profile_store.dart';
 import 'package:wingy/core/purchase/purchase_service.dart';
 import 'package:wingy/core/save/save_service.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:game_wingy/wingy.dart';
 
 const _catalog = ProductCatalog([
   ProductDef(

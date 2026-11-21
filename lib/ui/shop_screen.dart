@@ -5,13 +5,12 @@ import 'package:flutter/material.dart';
 import '../core/config/products.dart';
 import '../core/profile/profile_store.dart';
 import '../core/purchase/purchase_service.dart';
-import '../core/retention/streaks.dart';
+
+import 'package:game_wingy/wingy.dart';
+
 import '../core/services.dart';
-import '../core/skins/flyer_skins.dart';
-import '../game/flame/wingy_painter.dart';
+
 import 'parent_gate.dart';
-import 'test_ids.dart';
-import 'widgets.dart';
 
 class ShopScreen extends StatefulWidget {
   const ShopScreen({super.key});

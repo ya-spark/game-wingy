@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:wingy/core/clock.dart';
-import 'package:wingy/core/save/save_data.dart';
+import 'package:game_wingy/wingy.dart';
+
 import 'package:wingy/core/save/save_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';

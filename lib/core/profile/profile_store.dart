@@ -2,50 +2,16 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 
-import '../../game/rules/world.dart';
-import '../clock.dart';
+import 'package:game_wingy/wingy.dart';
+
 import '../config/app_config.dart';
 import '../config/products.dart';
 import '../purchase/purchase_service.dart';
-import '../retention/achievements.dart';
-import '../retention/daily_challenges.dart';
-import '../retention/daily_reward.dart';
-import '../retention/streaks.dart';
-import '../save/save_data.dart';
+
 import '../save/save_service.dart';
-import '../skins/flyer_skins.dart';
 
 /// Result of one finished run, fed into stats / challenges / achievements.
-class GameSummary {
-  const GameSummary({
-    required this.score,
-    this.pairsPassed = 0,
-    this.perfectStreak = 0,
-    this.orbs = 0,
-    this.dashUses = 0,
-    this.dashShattered = 0,
-    this.bloomHits = 0,
-    this.coins = 0,
-  });
-  final int score;
-  final int pairsPassed;
-
-  /// Longest run of consecutive Perfect passes.
-  final int perfectStreak;
-  final int orbs;
-  final int dashUses;
-  final int dashShattered;
-
-  /// Perfect passes that earned a Bloom bonus of +3 or more.
-  final int bloomHits;
-
-  /// Coins earned in the run (orbs plus score coins); credited by [ProfileStore].
-  final int coins;
-}
-
-/// Holds the player's [SaveData], applies the retention engines and persists every change.
-/// UI listens to it; game rules never touch it.
-class ProfileStore extends ChangeNotifier {
+class ProfileStore extends ChangeNotifier implements WingyProfileStore {
   ProfileStore({required this._saves, required this.retention, Clock? clock})
     : _clock = clock ?? DateTime.now;
 
@@ -55,6 +21,7 @@ class ProfileStore extends ChangeNotifier {
   static const ClockGuard _guard = ClockGuard();
 
   SaveData _data = const SaveData();
+  @override
   SaveData get data => _data;
 
   /// Device clock is behind the latest time we saw (the player moved it back).
@@ -103,6 +70,7 @@ class ProfileStore extends ChangeNotifier {
   }
 
   /// Autosave of the running game (null clears it). Skips the write when nothing changed.
+  @override
   Future<void> saveGame(Map<String, Object?>? game) {
     if (game == null && _data.game == null) return Future.value();
     return _commit(
@@ -153,6 +121,7 @@ class ProfileStore extends ChangeNotifier {
 
   // ---- streak -------------------------------------------------------------
 
+  @override
   int get displayStreak => StreakEngine.displayStreak(_data.streak, today);
 
   // ---- challenges ---------------------------------------------------------
@@ -172,6 +141,7 @@ class ProfileStore extends ChangeNotifier {
   // ---- gameplay -----------------------------------------------------------
 
   /// Records a finished run. Returns achievements unlocked by it.
+  @override
   Future<List<AchievementDef>> recordGameFinished(GameSummary g) async {
     var d = _data;
     final stats = d.stats.copyWith(
@@ -243,9 +213,11 @@ class ProfileStore extends ChangeNotifier {
 
   // ---- coins / settings ---------------------------------------------------
 
+  @override
   Future<void> addCoins(int n) =>
       _commit(_data.copyWith(coins: _data.coins + n));
 
+  @override
   Future<bool> spendCoins(int n) async {
     if (_data.coins < n) return false;
     await _commit(_data.copyWith(coins: _data.coins - n));
@@ -254,7 +226,9 @@ class ProfileStore extends ChangeNotifier {
 
   // ---- flyer skins ----------------------------------------------------------
 
+  @override
   bool ownsSkin(String id) => _data.ownedSkins.contains(id);
+  @override
   String get equippedSkin => _data.equippedSkin;
 
   /// Buys a skin with coins and equips it. False when unknown, owned or too expensive.
@@ -272,6 +246,7 @@ class ProfileStore extends ChangeNotifier {
   }
 
   /// Equips an owned skin.
+  @override
   Future<bool> equipSkin(String id) async {
     if (!ownsSkin(id)) return false;
     await _commit(_data.copyWith(equippedSkin: id));
@@ -284,20 +259,24 @@ class ProfileStore extends ChangeNotifier {
   static const int streakFreezeCoinCost = 100;
   static const int maxAdRefillsPerDay = 3;
 
+  @override
   int get dashRefills => _data.dashRefills;
 
   /// Rewarded-ad refills still available today.
+  @override
   int get adRefillsLeft => _data.adRefillDay == today
       ? maxAdRefillsPerDay - _data.adRefillsToday
       : maxAdRefillsPerDay;
 
   /// Uses one Dash Refill from stock (the next run starts with a full meter).
+  @override
   Future<bool> consumeDashRefill() async {
     if (_data.dashRefills <= 0) return false;
     await _commit(_data.copyWith(dashRefills: _data.dashRefills - 1));
     return true;
   }
 
+  @override
   Future<bool> buyDashRefillWithCoins() async {
     if (_data.coins < dashRefillCoinCost) return false;
     await _commit(
@@ -310,6 +289,7 @@ class ProfileStore extends ChangeNotifier {
   }
 
   /// Grants a Dash Refill earned by a rewarded ad. False when today's cap is used up.
+  @override
   Future<bool> grantAdDashRefill() async {
     if (adRefillsLeft <= 0) return false;
     final used = _data.adRefillDay == today ? _data.adRefillsToday : 0;
@@ -337,6 +317,7 @@ class ProfileStore extends ChangeNotifier {
     return true;
   }
 
+  @override
   Future<void> setReduceMotion(bool v) =>
       _commit(_data.copyWith(reduceMotion: v));
 
@@ -345,6 +326,7 @@ class ProfileStore extends ChangeNotifier {
       _commit(_data.copyWith(masterVolume: v.clamp(0.0, 1.0)));
   Future<void> setAmbience(String id) => _commit(_data.copyWith(ambience: id));
   Future<void> setVoice(bool v) => _commit(_data.copyWith(voiceOn: v));
+  @override
   Future<void> setSfx(bool v) => _commit(_data.copyWith(sfxOn: v));
   Future<void> setLeftHanded(bool v) => _commit(_data.copyWith(leftHanded: v));
   Future<void> setVibration(bool v) => _commit(_data.copyWith(vibrationOn: v));
@@ -353,7 +335,9 @@ class ProfileStore extends ChangeNotifier {
   // ---- tips ---------------------------------------------------------------
 
   /// Tips on/off: the "Don't show tips again" checkbox and the settings switch share this.
+  @override
   bool get tipsEnabled => !_data.tipsOff;
+  @override
   Future<void> setTipsEnabled(bool v) => _commit(_data.copyWith(tipsOff: !v));
 
   /// The home tip dialog has not been shown today.

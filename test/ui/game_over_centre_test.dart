@@ -1,5 +1,5 @@
-import 'package:wingy/ui/game_over_panel.dart';
-import 'package:wingy/ui/test_ids.dart';
+import 'package:game_wingy/wingy.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

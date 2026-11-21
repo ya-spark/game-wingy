@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wingy/app.dart';
 import 'package:wingy/core/ads/ad_service.dart';
-import 'package:wingy/ui/test_ids.dart';
+import 'package:game_wingy/wingy.dart';
 
 import '../helpers/fake_services.dart';
 

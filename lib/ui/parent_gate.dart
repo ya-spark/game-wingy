@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../core/parent_gate.dart';
-import 'test_ids.dart';
+
+import 'package:game_wingy/wingy.dart';
 
 /// "Ask a grown-up" dialog shown before any real-money purchase. Returns true when the
 /// typed answer is right. A wrong answer shows a new question; three wrong answers in a
