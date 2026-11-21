@@ -42,7 +42,7 @@ dependencies:
     git:
       url: https://github.com/ya-spark/game-factory.git
       path: games/wingy
-      ref: 41d015f393ce2bbf6a2db718ca494f383863b0b2
+      ref: 6ceec35c8cde62b57aea9ebf693024be5af2e1be
   flame: ^1.38.2  # only the integration test uses it directly
   yaml: ^3.1.4
   flutter_timezone: ^5.1.1
@@ -67,6 +67,14 @@ dev_dependencies:
 # following page: https://dart.dev/tools/pub/pubspec
 
 # The following section is specific to Flutter packages.
+# One game_core for the whole app: the game package declares a plain constraint on it (shared audio).
+dependency_overrides:
+  game_core:
+    git:
+      url: https://github.com/ya-spark/game-factory.git
+      path: game_core
+      ref: 6ceec35c8cde62b57aea9ebf693024be5af2e1be
+
 flutter:
   uses-material-design: true
   assets:
